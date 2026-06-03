@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Переводчик</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div id="app">
+    <div id="header">
+      <span id="header-title">🎙 Разговор</span>
+      <span id="header-lang">RU ↔ FI</span>
+      <button id="settings-btn">⚙️</button>
+    </div>
+
+    <!-- Settings overlay -->
+    <div id="settings-overlay" style="display:none">
+      <div id="settings-sheet">
+
+        <!-- Главный экран -->
+        <div id="settings-main">
+          <div class="settings-section-label">Настройки</div>
+          <div class="settings-row" id="row-lang">
+            <span class="settings-row-label">🌍 Язык собеседника</span>
+            <span class="settings-row-value" id="val-lang">FI</span>
+            <span class="settings-row-chevron">›</span>
+          </div>
+          <div class="settings-row" id="row-voice-me">
+            <span class="settings-row-label">🎙 Мой голос</span>
+            <span class="settings-row-value" id="val-voice-me">Nova</span>
+            <span class="settings-row-chevron">›</span>
+          </div>
+          <div class="settings-row" id="row-voice-other">
+            <span class="settings-row-label">🔊 Голос собеседника</span>
+            <span class="settings-row-value" id="val-voice-other">Onyx</span>
+            <span class="settings-row-chevron">›</span>
+          </div>
+          <div class="settings-row settings-row-toggle" id="row-autoplay">
+            <span class="settings-row-label">▶ Автопроигрывание</span>
+            <div class="toggle" id="toggle-autoplay">
+              <div class="toggle-thumb"></div>
+            </div>
+          </div>
+          <div class="settings-row settings-row-toggle" id="row-swap">
+            <span class="settings-row-label">↔ RU справа</span>
+            <div class="toggle" id="toggle-swap">
+              <div class="toggle-thumb"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-экран: язык -->
+        <div id="settings-lang" style="display:none">
+          <button class="settings-back-btn" id="back-lang">‹ Назад</button>
+          <div class="settings-section-label">Язык собеседника</div>
+          <div id="lang-list"></div>
+        </div>
+
+        <!-- Sub-экран: мой голос -->
+        <div id="settings-voice-me" style="display:none">
+          <button class="settings-back-btn" id="back-voice-me">‹ Назад</button>
+          <div class="settings-section-label">Мой голос (перевод для финна)</div>
+          <div class="voice-list" id="voice-list-me"></div>
+        </div>
+
+        <!-- Sub-экран: голос собеседника -->
+        <div id="settings-voice-other" style="display:none">
+          <button class="settings-back-btn" id="back-voice-other">‹ Назад</button>
+          <div class="settings-section-label">Голос собеседника (перевод для меня)</div>
+          <div class="voice-list" id="voice-list-other"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="feed">
+      <div id="empty">
+        <div class="empty-icon">🎙</div>
+        <div>Удерживай кнопку чтобы говорить</div>
+      </div>
+    </div>
+
+    <div id="controls">
+      <button class="ptt-btn" id="btn-fi">
+        <span class="btn-icon">🎙</span>
+        <span class="btn-lang">🇫🇮 FI</span>
+        <span class="btn-label">Говорит он</span>
+      </button>
+      <button class="ptt-btn" id="btn-ru">
+        <span class="btn-icon">🎙</span>
+        <span class="btn-lang">RU</span>
+        <span class="btn-label">Говорю я</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
